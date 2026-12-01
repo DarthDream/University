@@ -1,6 +1,6 @@
-from student import*
-from teacher import*
-from course import*
+from models.student import*
+from models.teacher import*
+from models.course import*
 from dataclasses import dataclass
 
 @dataclass

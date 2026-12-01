@@ -1,4 +1,4 @@
-from person import*
+from models.person import *
 
 class Student(Person):
     studentCount=0

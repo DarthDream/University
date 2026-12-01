@@ -1,4 +1,4 @@
-from person import *
+from models.person import *
 
 class Teacher(Person):
     teacherCount = 0
