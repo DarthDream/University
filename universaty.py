@@ -65,3 +65,32 @@ class University:
         teacher.addCourse(course)
 
         print("Course added successfully!")
+
+    def showStudents(self):
+        if not self.students:
+            print("No students found!")
+            return
+
+        for student in self.students:
+            print(student)
+
+    def showStudents(self):
+        if not self.students:
+            print("No students found!")
+            return
+
+        for student in self.students:
+            print(student)
+
+    def showCourses(self):
+        if not self.courses:
+            print("No courses found!")
+            return
+
+        for course in self.courses:
+            print(f"""
+Course ID: {course.courseID}
+Title: {course.title}
+Teacher: {course.teacher.name}
+Students: {len(course)}
+""")
