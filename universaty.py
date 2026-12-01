@@ -43,3 +43,25 @@ class University:
         teacher = Teacher(name, surname, age, teacherID, salary)
         self.teachers.append(teacher)
         print("Teacher added successfully!")
+
+    def addCourse(self):
+        courseID = input("Enter course ID: ")
+        title = input("Enter course title: ")
+        teacherID = input("Enter teacher ID: ")
+
+        for course in self.courses:
+            if course.courseID == courseID:
+                print("Course already exists!")
+                return
+
+        teacher = self.findTeacher(teacherID)
+
+        if teacher is None:
+            print("Teacher not found!")
+            return
+
+        course = Course(courseID, title, teacher)
+        self.courses.append(course)
+        teacher.addCourse(course)
+
+        print("Course added successfully!")
