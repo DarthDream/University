@@ -94,3 +94,33 @@ Title: {course.title}
 Teacher: {course.teacher.name}
 Students: {len(course)}
 """)
+
+    def findStudent(self, studentID=None):
+        if studentID is None:
+            studentID = input("Enter student ID: ")
+
+        for student in self.students:
+            if student.studentID == studentID:
+                return student
+
+        return None
+    
+    def findCourse(self, courseID=None):
+        if courseID is None:
+            courseID = input("Enter course ID: ")
+
+        for course in self.courses:
+            if course.courseID == courseID:
+                return course
+
+        return None
+
+    def findTeacher(self, teacherID=None):
+        if teacherID is None:
+            teacherID = input("Enter teacher ID: ")
+
+        for teacher in self.teachers:
+            if teacher.teacherID == teacherID:
+                return teacher
+
+        return None
