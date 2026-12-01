@@ -27,3 +27,19 @@ class University:
         student = Student(name, surname, age, studentID, scholarshipID)
         self.students.append(student)
         print("Student added successfully!")
+
+    def addTeacher(self):
+        name = input("Enter name: ")
+        surname = input("Enter surname: ")
+        age = int(input("Enter age: "))
+        teacherID = input("Enter teacher ID: ")
+        salary = float(input("Enter salary: "))
+
+        for teacher in self.teachers:
+            if teacher.teacherID == teacherID:
+                print("Teacher already exists!")
+                return
+
+        teacher = Teacher(name, surname, age, teacherID, salary)
+        self.teachers.append(teacher)
+        print("Teacher added successfully!")
