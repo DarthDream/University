@@ -1,6 +1,6 @@
 from universaty import *
 
-university = University("Baku University")
+university = University("MIT University")
 
 
 def app():
@@ -25,7 +25,7 @@ def app():
 
 12. Remove Student
 
-        0. Exit
+    0. Exit
 =======================================
 """)
 
@@ -79,4 +79,3 @@ def app():
 
         else:
             print("Invalid choice!")
-            continue

@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+
 @dataclass
 class Course:
     courseID: str
@@ -10,14 +11,16 @@ class Course:
     def addStudent(self, student):
         if student not in self.student:
             self.student.append(student)
+            print("Student added to course!")
         else:
-            print("404")
+            print("Student already exists!")
 
     def removeStudent(self, student):
         if student in self.student:
             self.student.remove(student)
+            print("Student removed from course!")
         else:
-            print("404")
+            print("Student not found!")
 
     def __len__(self):
         return len(self.student)

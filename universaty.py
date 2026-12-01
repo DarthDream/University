@@ -1,16 +1,16 @@
-from models.student import*
-from models.teacher import*
-from models.course import*
-from models.enrollment import*
+from models.student import *
+from models.teacher import *
+from models.course import *
+from models.enrollment import *
+
 
 class University:
-    def __init__(self,name):
-        self.name=name
-
-        self.students=[]
-        self.teachers=[]
-        self.courses=[]
-        self.enrollments=[]
+    def __init__(self, name):
+        self.name = name
+        self.students = []
+        self.teachers = []
+        self.courses = []
+        self.enrollments = []
 
     def addStudent(self):
         name = input("Enter name: ")
@@ -26,6 +26,7 @@ class University:
 
         student = Student(name, surname, age, studentID, scholarshipID)
         self.students.append(student)
+
         print("Student added successfully!")
 
     def addTeacher(self):
@@ -42,6 +43,7 @@ class University:
 
         teacher = Teacher(name, surname, age, teacherID, salary)
         self.teachers.append(teacher)
+
         print("Teacher added successfully!")
 
     def addCourse(self):
@@ -73,14 +75,17 @@ class University:
 
         for student in self.students:
             print(student)
+            print("-" * 30)
 
-    def showStudents(self):
-        if not self.students:
-            print("No students found!")
+    def showTeachers(self):
+        if not self.teachers:
+            print("No teachers found!")
             return
 
-        for student in self.students:
-            print(student)
+        for teacher in self.teachers:
+            print(teacher)
+            print(f"Salary: {teacher.salary}")
+            print("-" * 30)
 
     def showCourses(self):
         if not self.courses:
@@ -94,6 +99,7 @@ Title: {course.title}
 Teacher: {course.teacher.name}
 Students: {len(course)}
 """)
+            print("-" * 30)
 
     def findStudent(self, studentID=None):
         if studentID is None:
@@ -104,16 +110,6 @@ Students: {len(course)}
                 return student
 
         return None
-    
-    def findCourse(self, courseID=None):
-        if courseID is None:
-            courseID = input("Enter course ID: ")
-
-        for course in self.courses:
-            if course.courseID == courseID:
-                return course
-
-        return None
 
     def findTeacher(self, teacherID=None):
         if teacherID is None:
@@ -122,6 +118,16 @@ Students: {len(course)}
         for teacher in self.teachers:
             if teacher.teacherID == teacherID:
                 return teacher
+
+        return None
+
+    def findCourse(self, courseID=None):
+        if courseID is None:
+            courseID = input("Enter course ID: ")
+
+        for course in self.courses:
+            if course.courseID == courseID:
+                return course
 
         return None
 
@@ -148,7 +154,6 @@ Students: {len(course)}
         course.addStudent(student)
 
         enrollment = Enrollment(student, course)
-
         self.enrollments.append(enrollment)
 
         print("Student enrolled successfully!")
@@ -166,20 +171,7 @@ Course: {enrollment.course.title}
 Course ID: {enrollment.course.courseID}
 Teacher: {enrollment.course.teacher.name}
 """)
-
-    def showEnrollments(self):
-        if not self.enrollments:
-            print("No enrollments found!")
-            return
-
-        for enrollment in self.enrollments:
-            print(f"""
-Student: {enrollment.student.name} {enrollment.student.surname}
-Student ID: {enrollment.student.studentID}
-Course: {enrollment.course.title}
-Course ID: {enrollment.course.courseID}
-Teacher: {enrollment.course.teacher.name}
-""")
+            print("-" * 30)
 
     def removeStudent(self):
         studentID = input("Enter student ID: ")
