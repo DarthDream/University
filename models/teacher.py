@@ -8,6 +8,7 @@ class Teacher(Person):
         self.teacherID = teacherID
         self.__salary = salary
         self.courses = []
+        Teacher.teacherCount += 1
 
     def addCourse(self, course):
         if course not in self.courses:
@@ -25,4 +26,3 @@ class Teacher(Person):
     @classmethod
     def getTeacherCount(cls):
         return cls.teacherCount
-        Teacher.teacherCount += 1
