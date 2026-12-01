@@ -124,3 +124,79 @@ Students: {len(course)}
                 return teacher
 
         return None
+
+    def enrollStudent(self):
+        studentID = input("Enter student ID: ")
+        courseID = input("Enter course ID: ")
+
+        student = self.findStudent(studentID)
+        course = self.findCourse(courseID)
+
+        if student is None:
+            print("Student not found!")
+            return
+
+        if course is None:
+            print("Course not found!")
+            return
+
+        for enrollment in self.enrollments:
+            if enrollment.student == student and enrollment.course == course:
+                print("Student already enrolled!")
+                return
+
+        course.addStudent(student)
+
+        enrollment = Enrollment(student, course)
+
+        self.enrollments.append(enrollment)
+
+        print("Student enrolled successfully!")
+
+    def showEnrollments(self):
+        if not self.enrollments:
+            print("No enrollments found!")
+            return
+
+        for enrollment in self.enrollments:
+            print(f"""
+Student: {enrollment.student.name} {enrollment.student.surname}
+Student ID: {enrollment.student.studentID}
+Course: {enrollment.course.title}
+Course ID: {enrollment.course.courseID}
+Teacher: {enrollment.course.teacher.name}
+""")
+
+    def showEnrollments(self):
+        if not self.enrollments:
+            print("No enrollments found!")
+            return
+
+        for enrollment in self.enrollments:
+            print(f"""
+Student: {enrollment.student.name} {enrollment.student.surname}
+Student ID: {enrollment.student.studentID}
+Course: {enrollment.course.title}
+Course ID: {enrollment.course.courseID}
+Teacher: {enrollment.course.teacher.name}
+""")
+
+    def removeStudent(self):
+        studentID = input("Enter student ID: ")
+
+        student = self.findStudent(studentID)
+
+        if student is None:
+            print("Student not found!")
+            return
+
+        for course in self.courses:
+            course.removeStudent(student)
+
+        for enrollment in self.enrollments[:]:
+            if enrollment.student == student:
+                self.enrollments.remove(enrollment)
+
+        self.students.remove(student)
+
+        print("Student removed successfully!")
