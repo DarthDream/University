@@ -4,6 +4,7 @@ university = University("MIT University")
 
 
 def app():
+ try:
     while True:
         print(f"""
 ========== {university.name} ==========
@@ -79,3 +80,5 @@ def app():
 
         else:
             print("Invalid choice!")
+ except Exception as e:
+    print(f"An error occurred: {e}")
